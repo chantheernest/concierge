@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hillside Drive Concierge</title>
+<style>
+:root{--h:#0b7d6e;--bg:#e7ded5;--bot:#fff;--me:#d6f3c6;--ink:#111b14;--muted:#5d6b62;--accent:#0b7d6e;--page:#f3f4f2}
+*{box-sizing:border-box}body{margin:0;background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+.page{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+.intro{text-align:center;margin-bottom:14px}.intro .e{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.intro h1{font-size:23px;letter-spacing:-.02em;margin:.3em 0 .15em}.intro p{color:var(--muted);max-width:52ch;margin:0 auto;font-size:14px}
+.setup{max-width:520px;margin:0 auto 18px;background:#fff;border:1px solid #e0ddd6;border-radius:14px;padding:16px 18px}
+.setup b{font-size:14.5px}.setup .r{display:flex;gap:8px;margin-top:10px}
+.setup input{flex:1;border:1px solid #d3cec4;border-radius:9px;padding:10px 12px;font-size:14px;outline:none}
+.setup input:focus{border-color:var(--accent)}
+.setup button{border:none;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:9px;cursor:pointer}
+.setup .hint{font-size:12px;color:var(--muted);margin-top:9px}.setup a{color:var(--accent);font-weight:600;text-decoration:none}
+.saved{display:flex;align-items:center;justify-content:space-between}
+.saved .msg{font-size:13px;color:var(--muted)}
+.chg{background:none;border:1px solid #d3cec4;color:var(--accent);font-weight:600;padding:7px 12px;font-size:12.5px;border-radius:9px;cursor:pointer}
+.phone{max-width:400px;margin:0 auto;border-radius:30px;background:#111;padding:10px;box-shadow:0 24px 60px rgba(20,30,25,.22)}
+.wa{border-radius:22px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;height:590px}
+.hd{background:var(--h);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ava{width:38px;height:38px;border-radius:50%;background:#0e9a86;display:flex;align-items:center;justify-content:center;font-weight:700}
+.who{flex:1;min-width:0}.who .n{font-weight:600;font-size:14.5px}.who .s{font-size:11.5px;color:#c7ece4}
+.pill{font-size:9.5px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.18);padding:3px 7px;border-radius:6px}
+.reset{background:none;border:none;color:#d7f0ea;font-size:18px;cursor:pointer}
+.body{flex:1;overflow-y:auto;padding:14px 12px;background-image:radial-gradient(rgba(0,0,0,.03) 1px,transparent 1px);background-size:16px 16px}
+.rw{display:flex;margin:7px 0}.rw.me{justify-content:flex-end}
+.bub{max-width:82%;padding:8px 11px;border-radius:10px;font-size:14px;box-shadow:0 1px .5px rgba(0,0,0,.08);white-space:pre-wrap;word-wrap:break-word}
+.rw.bot .bub{background:var(--bot);border-top-left-radius:2px}.rw.me .bub{background:var(--me);border-top-right-radius:2px}
+.typing .bub{display:flex;gap:4px}.typing span{width:7px;height:7px;border-radius:50%;background:#b7c2ba;animation:bl 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:8px 12px 4px}
+.chip{background:#fff;border:1px solid #cfe7e0;color:var(--accent);font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}
+.inp{display:flex;gap:8px;padding:10px 12px}.inp input{flex:1;border:none;border-radius:20px;padding:11px 14px;font-size:14px;background:#fff;outline:none}
+.inp button{width:42px;height:42px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:17px;cursor:pointer}
+.note{max-width:520px;margin:20px auto 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+</style></head><body>
+<div class="page">
+<div class="intro"><div class="e">Live demo, AI concierge</div><h1>Chat with it like a real buyer</h1>
+<p>Paste your Gemini key once, then type anything naturally. It answers, qualifies, and books a viewing for the Hillside Drive listing.</p></div>
+<div class="setup" id="setup">
+<b>One-time setup</b>
+<div class="r"><input id="key" type="password" placeholder="Paste your Google Gemini API key"><button id="savekey">Activate</button></div>
+<div class="hint">Stored only in this browser. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</div>
+</div>
+<div class="phone"><div class="wa">
+<div class="hd"><div class="ava">L7</div><div class="who"><div class="n">Landed7772, Hillside Drive</div><div class="s">online, replies instantly</div></div><span class="pill">DEMO</span><button class="reset" id="reset">&#8635;</button></div>
+<div class="body" id="chat"></div><div class="chips" id="chips"></div>
+<div class="inp"><input id="msg" placeholder="Type a message" autocomplete="off"><button id="send">&#10148;</button></div>
+</div></div>
+<div class="note">Live AI demo powered by Gemini. Listing details are illustrative. The production version reads the agent's real listings, books into their calendar, and hands off to the human agent for anything on financing, price, or legal.</div>
+</div>
+<script>
+var API="https://wgznkvmjmajguuhepdwc.supabase.co/functions/v1/concierge";
+var chat=document.getElementById('chat'),chips=document.getElementById('chips'),input=document.getElementById('msg'),send=document.getElementById('send'),reset=document.getElementById('reset');
+var setup=document.getElementById('setup'),keyInput=document.getElementById('key'),savekey=document.getElementById('savekey');
+var convo=[];
+function getKey(){return localStorage.getItem('gemini_key')||'';}
+function tm(){var d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+ap;}
+function bubble(t,who){var r=document.createElement('div');r.className='rw '+who;var b=document.createElement('div');b.className='bub';b.textContent=t;var s=document.createElement('span');s.style.cssText='display:block;text-align:right;font-size:10px;color:#8a978d;margin-top:3px';s.textContent=tm();b.appendChild(s);r.appendChild(b);chat.appendChild(r);chat.scrollTop=chat.scrollHeight;}
+function typing(on){if(on){var r=document.createElement('div');r.className='rw bot typing';r.id='typing';r.innerHTML='<div class="bub"><span></span><span></span><span></span></div>';chat.appendChild(r);chat.scrollTop=chat.scrollHeight;}else{var e=document.getElementById('typing');if(e)e.remove();}}
+function setChips(a){chips.innerHTML='';a.forEach(function(c){var el=document.createElement('button');el.className='chip';el.textContent=c;el.onclick=function(){input.value=c;send.onclick();};chips.appendChild(el);});}
+async function ask(text){bubble(text,'me');convo.push({role:'user',content:text});setChips([]);typing(true);
+try{var res=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:convo,key:getKey()})});var data=await res.json();typing(false);bubble(data.reply,'bot');convo.push({role:'assistant',content:data.reply});}
+catch(e){typing(false);bubble('Connection issue, please try again.','bot');}}
+send.onclick=function(){if(!getKey()){keyInput.focus();bubble('Paste your Gemini key above to activate me first.','bot');return;}var v=input.value.trim();if(v){input.value='';ask(v);}};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send.onclick();});
+reset.onclick=function(){chat.innerHTML='';convo=[];start();};
+function renderSetup(){if(getKey()){setup.className='setup saved';setup.innerHTML='<span class="msg">Gemini key set. You are live.</span><button class="chg" id="chg">Change key</button>';document.getElementById('chg').onclick=function(){localStorage.removeItem('gemini_key');location.reload();};}}
+savekey.onclick=function(){var k=keyInput.value.trim();if(k){localStorage.setItem('gemini_key',k);renderSetup();}};
+function start(){bubble("Hi, you are chatting with Landed7772's assistant about the Hillside Drive home, a freehold 4-bedroom semi-detached. Ask me anything, or I can get you a viewing booked.",'bot');convo.push({role:'assistant',content:"Hi, you are chatting with Landed7772's assistant about the Hillside Drive home. Ask me anything, or I can get you a viewing booked."});setChips(["Is it still available?","What is the price?","Can I view it this weekend?"]);}
+renderSetup();start();
+</script></body></html>
